@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Anaeon.GameLogic/Anaeon.GameLogic.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Anaeon.GameLogic.Tests/Anaeon.GameLogic.Tests.csproj" />
+  </Folder>
+</Solution>

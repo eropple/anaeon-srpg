@@ -1,0 +1,35 @@
+name: Repository checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: jdx/mise-action@v3
+        with:
+          install: false
+      - name: Set up pinned tools and restore dependencies
+        run: mise exec just -- just setup
+      - name: Check formatting, build, and test
+        run: mise exec just -- just check
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - name: Verify machine-local merge coordination
+        run: mise exec just -- just merge-lock-test

@@ -1,0 +1,5 @@
+[tools]
+dotnet = "10.0.404"
+just = "1.59.0"
+node = "latest"
+pnpm = "latest"
