@@ -24,12 +24,14 @@ jobs:
       - uses: jdx/mise-action@v3
         with:
           install: false
-      - name: Set up pinned tools and restore dependencies
-        run: mise exec just -- just setup
-      - name: Check formatting, build, and test
-        run: mise exec just -- just check
       - uses: actions/setup-python@v6
         with:
           python-version: '3.14'
+      - name: Install pinned native tools and configure
+        run: mise exec just -- just setup
+      - name: Check formatting, build, test and analyze
+        run: mise exec just -- just check
+      - name: Run tests with ASan and UBSan
+        run: mise exec just -- just sanitize
       - name: Verify machine-local merge coordination
         run: mise exec just -- just merge-lock-test

@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <RootNamespace>Anaeon.Tui</RootNamespace>
-  </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="Spectre.Tui" Version="0.14.0" />
-  </ItemGroup>
-</Project>

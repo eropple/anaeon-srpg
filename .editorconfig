@@ -5,12 +5,13 @@ charset = utf-8
 end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
-
-[*.cs]
 indent_style = space
+
+[*.{cpp,hpp,sh}]
 indent_size = 4
-dotnet_diagnostic.IDE0005.severity = suggestion
 
-[*.{csproj,props,slnx,runsettings,json,yml}]
-indent_style = space
+[*.{json,yml,cmake}]
 indent_size = 2
+
+[CMakeLists.txt]
+indent_size = 4

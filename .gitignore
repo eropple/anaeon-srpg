@@ -3,4 +3,6 @@ AGENTS.local.md
 [Bb]in/
 [Oo]bj/
 TestResults/
+/.cache/clangd/
+/CMakeUserPresets.json
 __pycache__/

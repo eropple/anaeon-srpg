@@ -1,8 +1,6 @@
 # Anaeon
 
-Anaeon is a strategy RPG. The SDK, TUI executable, and test hosts use .NET 10; the engine-independent `Anaeon.GameLogic` library targets .NET 8 as a compatibility choice. `Anaeon` is the base namespace, and the core owns simulation, rules, and their content model. Keep Godot and platform APIs out of the core. An actual Godot export remains unverified. Tests live under `tests/`.
-
-For interactive development, `just run-tui` launches a disposable development client. Use Q, Escape, or Ctrl+C to exit. It is a development aid, not a production client.
+Anaeon is a strategy RPG. `Anaeon.GameLogic` is a standalone C++20 static library in namespace `Anaeon`. Public headers live under `include/Anaeon`, implementation under `src/Anaeon.GameLogic`, and headless Catch2 tests under `tests/`. Keep Unreal, presentation and platform APIs out of the core. There is no interactive client yet.
 
 ## Conversation
 
@@ -15,8 +13,8 @@ Inject dependencies explicitly through constructors or method parameters through
 ## Repository operations
 
 - **Look in `justfile` first** for any standard operation. Run `just` to list recipes. When a recipe is missing, check for an existing script or other implementation before creating anything. Expose existing functionality if found; otherwise add the new functionality and its recipe together. Recipes may delegate to scripts. Use the same recipes in CI and agent sessions.
-- Bootstrap with Git and mise installed. Review and trust this repository's tool configuration with `mise trust`, then run `mise exec just -- just setup`. If `just` is not active in your shell, use `mise exec just -- just <recipe>` for later commands too. Merge-lock recipes also require Git 2.38 or newer and Python 3.10 or newer with `fcntl` on Linux or macOS.
-- Use `just check` before handing off changes. It verifies locked dependencies and formatting, builds Release with warnings as errors, and runs the built tests. `just fmt` and `just update-locks` are explicit changes, not part of verification.
+- Bootstrap on Linux x86-64 or Apple Silicon macOS with Git, recent mise (tested with 2026.7.13), Python 3, curl, zip, unzip, tar and host development headers/linker (Xcode Command Line Tools on macOS). Allow roughly 15 GB for LLVM and its download. Tool versions are pinned in `mise.toml`; the vcpkg checkout uses `vcpkg.json`'s baseline. Review and trust this repository's tool configuration with `mise trust`, then run `mise exec just -- just setup`. If `just` is not active in your shell, use `mise exec just -- just <recipe>` for later commands too. Merge-lock recipes also require Git 2.38 or newer and Python 3.10 or newer with `fcntl` on Linux or macOS.
+- Use `just check` before handing off changes. It checks formatting, builds Release with warnings as errors, runs CTest, clang-tidy and a clangd parse check. Run `just sanitize` for ASan and UBSan. `just fmt` writes changes. Run `source scripts/native-env.sh` in Bash after setup to expose pinned tools to editors; `.clangd` uses `tmp/build/release/compile_commands.json`.
 
 ## Instructions and artifacts
 
@@ -28,4 +26,4 @@ Inject dependencies explicitly through constructors or method parameters through
 ## Planning, review, and integration
 
 - Ask quick questions and clarifications in the session window. Use Lavish for decisions that need substantial background, comparisons, or visuals. Review feedback is not approval to expand scope or land changes.
-- Use `vision` for game intent, `tasker-plan` and `tasker-execute` for substantial work, and `howto-code-in-csharp` for C# implementation or review. Use `merge-lock` before integrating into `main` or recovering an interrupted integration. Obtain separate operator approval to integrate; the machine-local lock does not grant it.
+- Use `vision` for game intent, `tasker-plan` and `tasker-execute` for substantial work, and `howto-code-in-cpp` for C++ implementation, tests and review. Use `merge-lock` before integrating into `main` or recovering an interrupted integration. Obtain separate operator approval to integrate; the machine-local lock does not grant it.

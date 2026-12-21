@@ -1,38 +1,31 @@
-solution := "Anaeon.slnx"
-
-# List the repository's supported operations.
+# List supported operations.
 default:
     @just --list
 
-# Install only the build tools and restore the locked graph.
+# Install pinned tools and configure the Release build.
 setup:
-    mise install just dotnet
-    just _restore
+    bash scripts/bootstrap-native.sh
+    bash scripts/native.sh setup
 
-# Install the optional C# language server for editors and agents.
-setup-lsp:
-    mise exec dotnet dotnet:csharp-ls -- csharp-ls --version
+# Compile the library and tests.
+build:
+    bash scripts/native.sh build
 
-# Restore and build the Release solution.
-build: _restore _build
+# Build and run the headless suite.
+test:
+    bash scripts/native.sh test
 
-# Build Release and run the tests; fail if none are discovered.
-test: build _test
+# Check formatting, build, test, run clang-tidy and smoke-test clangd.
+check:
+    bash scripts/native.sh check
 
-# Run the same dependency, formatting, build and test checks as CI.
-check: _restore _format-check _build _test
+# Apply clang-format to native sources.
+fmt:
+    bash scripts/native.sh fmt
 
-# Apply formatter fixes to the source.
-fmt: _restore
-    bash scripts/dotnet.sh format {{solution}} --no-restore --severity info
-
-# Run the temporary interactive development client.
-run-tui: build
-    bash scripts/dotnet.sh run --project src/Anaeon.Tui/Anaeon.Tui.csproj -c Release --no-build --no-restore
-
-# Regenerate lock files after intentionally changing package references.
-update-locks:
-    bash scripts/dotnet.sh restore {{solution}} --force-evaluate -p:RestoreLockedMode=false
+# Rebuild and test with AddressSanitizer and UndefinedBehaviorSanitizer.
+sanitize:
+    bash scripts/native.sh sanitize
 
 # Inspect the local merge lock and any unfinished attempt.
 merge-lock-status:
@@ -49,19 +42,3 @@ merge-local source_sha message:
 # After explicit recovery approval, clear the matching interrupted attempt.
 merge-lock-clear attempt_id:
     python3 scripts/merge_lock.py clear {{quote(attempt_id)}}
-
-[private]
-_restore:
-    bash scripts/dotnet.sh restore {{solution}} --locked-mode
-
-[private]
-_format-check:
-    bash scripts/dotnet.sh format {{solution}} --no-restore --severity info --verify-no-changes
-
-[private]
-_build:
-    bash scripts/dotnet.sh build {{solution}} -c Release --no-restore -warnaserror
-
-[private]
-_test:
-    bash scripts/dotnet.sh test {{solution}} -c Release --no-build --no-restore --settings tests/vstest.runsettings

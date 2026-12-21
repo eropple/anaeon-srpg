@@ -1,6 +1,27 @@
 [tools]
-dotnet = "10.0.404"
-"dotnet:csharp-ls" = "0.24.0"
 just = "1.59.0"
 node = "latest"
 pnpm = "latest"
+
+# Native toolchain. scripts/bootstrap-native.sh installs it and
+# scripts/native-env.sh puts it on PATH. CMake and Ninja come from mise's
+# Kitware and ninja-build release providers.
+cmake = "4.5.2"
+ninja = "1.13.2"
+
+# Official LLVM release archives from github.com/llvm/llvm-project, carrying
+# clang++, clang-tidy, clang-format, clangd and the ASan/UBSan runtimes.
+# 23.1.5 is the newest release with archives for both platforms below; 23.1.6
+# through 23.1.8 published none for macOS. The checksums are the sha256 digests
+# GitHub records for these release assets. The smaller .tar.zst archives are
+# not usable: mise cannot decode their zstd window size.
+[tools."http:llvm"]
+version = "23.1.5"
+
+[tools."http:llvm".platforms.linux-x64]
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/LLVM-23.1.5-Linux-X64.tar.xz"
+checksum = "sha256:f72edb0b36580ece7f52e23858f00c18fad4e87395ea7ad05d7e55c39f8fc78a"
+
+[tools."http:llvm".platforms.macos-arm64]
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/LLVM-23.1.5-macOS-ARM64.tar.xz"
+checksum = "sha256:aba592b4a15e8f90c634c5367b51ec8418b8bcd2829865db331a17dc9418dcff"
