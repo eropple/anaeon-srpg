@@ -9,6 +9,10 @@ setup:
     mise install just dotnet
     just _restore
 
+# Install the optional C# language server for editors and agents.
+setup-lsp:
+    mise exec dotnet dotnet:csharp-ls -- csharp-ls --version
+
 # Restore and build the Release solution.
 build: _restore _build
 
@@ -21,6 +25,10 @@ check: _restore _format-check _build _test
 # Apply formatter fixes to the source.
 fmt: _restore
     bash scripts/dotnet.sh format {{solution}} --no-restore --severity info
+
+# Run the temporary interactive development client.
+run-tui: build
+    bash scripts/dotnet.sh run --project src/Anaeon.Tui/Anaeon.Tui.csproj -c Release --no-build --no-restore
 
 # Regenerate lock files after intentionally changing package references.
 update-locks:

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "Spectre.Tui": {
+        "type": "Direct",
+        "requested": "[0.14.0, )",
+        "resolved": "0.14.0",
+        "contentHash": "tKCyX2YKP6E6RNifAIYDXTWGbK2pV7A4q+OJjsaIaXUzSF9ftgCxrA6a8foB4qIeycW802yx37R0xu5IlzTnVw==",
+        "dependencies": {
+          "Spectre.Console.Ansi": "0.55.1"
+        }
+      },
+      "Spectre.Console.Ansi": {
+        "type": "Transitive",
+        "resolved": "0.55.1",
+        "contentHash": "yQx1gBmo5+1lZ6crz0eBIcJ3Xpl955FXJKVxKDWIspOYbffZK0/boQu12wZcTaz6UWMiYHx4Bracibjh8kQ7rQ=="
+      }
+    }
+  }
+}
