@@ -1,0 +1,17 @@
+mcp_servers:
+  # Atlassian Rovo MCP (v2) — Jira, Confluence, and Compass in cloud
+  # 3bed726e-b7de-44a1-a9ac-8faaa5bd1b2a. Remote streamable-HTTP endpoint
+  # authenticated with OAuth 2.1 using dynamic client registration, so no OAuth
+  # app is pre-registered here. Named "atlassian_polytoken" (harness suffix)
+  # so other harnesses can add their own Atlassian servers with separate
+  # credential stores later.
+  atlassian_polytoken:
+    transport: http
+    # url: https://mcp.atlassian.com/v1/mcp/authv2 # v1 url
+    url: https://mcp.atlassian.com/v1/mcp/preview # v2 url
+    auth:
+      type: oauth
+      registration:
+        # Dynamic client registration: Atlassian issues the client at consent.
+        type: auto
+    reinit_on_expired_session: true
